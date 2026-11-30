@@ -1,0 +1,120 @@
+# Regenerates the GitHub stats cards shown in README.md and commits them to
+# profile/. The cards are rendered here (not by a public service), so the
+# profile keeps working even when public card servers are rate-limited or down.
+#
+# - Runs every day, on every change to this file, and on demand
+#   (Actions tab -> "Update profile stats" -> "Run workflow").
+# - Uses the default GITHUB_TOKEN, so only public activity is counted.
+#   To include private repositories, create a personal access token with the
+#   `repo` and `read:user` scopes, save it as the repository secret
+#   STATS_TOKEN and replace `secrets.GITHUB_TOKEN` with `secrets.STATS_TOKEN`.
+# - If a card cannot be generated (for example, a GitHub API rate limit), the
+#   previous SVG is kept instead of being replaced by an error card.
+
+name: Update profile stats
+
+on:
+  schedule:
+    - cron: "37 6 * * *" # every day at 06:37 UTC (00:37 in Guatemala)
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-stats.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+env:
+  STATS_OPTIONS: "custom_title=GitHub%20Stats&show_icons=true&include_all_commits=true&hide_rank=true&hide=stars,issues&show=prs_merged,prs_merged_percentage&border_radius=6&bg_color=00000000"
+  LANGS_OPTIONS: "layout=compact&langs_count=8&hide=html,css,scss,batchfile&size_weight=0.5&count_weight=0.5&border_radius=6&bg_color=00000000"
+  STREAK_OPTIONS: "timezone=America/Guatemala&border_radius=6&background=00000000"
+  DARK_COLORS: "border_color=30363d&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9"
+  LIGHT_COLORS: "border_color=d0d7de&title_color=0969da&icon_color=0969da&text_color=1f2328"
+  STREAK_DARK_COLORS: "border=30363d&stroke=30363d&ring=58a6ff&fire=58a6ff&currStreakNum=f0f6fc&sideNums=f0f6fc&currStreakLabel=58a6ff&sideLabels=c9d1d9&dates=8b949e"
+  STREAK_LIGHT_COLORS: "border=d0d7de&stroke=d0d7de&ring=0969da&fire=0969da&currStreakNum=1f2328&sideNums=1f2328&currStreakLabel=0969da&sideLabels=1f2328&dates=59636e"
+
+jobs:
+  update-cards:
+    name: Generate stats cards
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Stats card (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: stats
+          options: "username=${{ github.repository_owner }}&${{ env.STATS_OPTIONS }}&${{ env.DARK_COLORS }}"
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Stats card (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: stats
+          options: "username=${{ github.repository_owner }}&${{ env.STATS_OPTIONS }}&${{ env.LIGHT_COLORS }}"
+          path: profile/stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Top languages card (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: top-langs
+          options: "username=${{ github.repository_owner }}&${{ env.LANGS_OPTIONS }}&${{ env.DARK_COLORS }}"
+          path: profile/top-langs-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Top languages card (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        continue-on-error: true
+        with:
+          card: top-langs
+          options: "username=${{ github.repository_owner }}&${{ env.LANGS_OPTIONS }}&${{ env.LIGHT_COLORS }}"
+          path: profile/top-langs-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Streak card (dark)
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        continue-on-error: true
+        with:
+          options: "user=${{ github.repository_owner }}&${{ env.STREAK_OPTIONS }}&${{ env.STREAK_DARK_COLORS }}"
+          path: profile/streak-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Streak card (light)
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        continue-on-error: true
+        with:
+          options: "user=${{ github.repository_owner }}&${{ env.STREAK_OPTIONS }}&${{ env.STREAK_LIGHT_COLORS }}"
+          path: profile/streak-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit updated cards
+        run: |
+          if [ ! -d profile ]; then
+            echo "::error::No card was generated. Check the logs of the steps above."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/
+          if git diff --cached --quiet; then
+            echo "Cards are already up to date."
+            exit 0
+          fi
+          git commit -m "chore(stats): update GitHub stats cards"
+          git pull --rebase
+          git push
