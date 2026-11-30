@@ -187,12 +187,12 @@ B.Sc. in Computer Science & Systems Engineering *(Ingeniería en Ciencias y Sist
 
 | Project | What it is | Stack |
 | :-- | :-- | :-- |
-| **Ola ke hace Xela** · [frontend](https://github.com/DiegoMaldonado19/ola-ke-hace-xela-frontend) · [backend](https://github.com/DiegoMaldonado19/ola-ke-hace-xela-backend) | Event publishing and attendance tracking platform for Quetzaltenango | Angular · TypeScript · Laravel · MySQL |
-| [**Cemetery Management**](https://github.com/DiegoMaldonado19/cemetery-management) | Management system for a cemetery in Quetzaltenango | Laravel · Filament · PHP |
-| [**Traffic Monitoring**](https://github.com/DiegoMaldonado19/monitoreo-trafico) | City traffic simulation and reporting based on street conditions and traffic-light data | Laravel 12 · PHP |
-| **AyD Final Project** · [backend](https://github.com/DiegoMaldonado19/ayd-proyecto-final-backend) · [frontend](https://github.com/DiegoMaldonado19/ayd-proyecto-final-frontend) | Full-stack final project for Systems Analysis & Design I | Spring Boot · Angular |
-| **GraFiles** · [frontend](https://github.com/DiegoMaldonado19/GraFiles-Frontend) · [backend](https://github.com/DiegoMaldonado19/GraFiles-Backend) | Final project for the File Management & Implementation course | React · Node.js · Express |
-| [**CompiladorChilero**](https://github.com/DiegoMaldonado19/CompiladorChilero) | Compiler/translator for a custom programming language | Java |
+| **Bridge Management System** · [frontend](https://github.com/DiegoMaldonado19/pf-puentes-frontend) · [backend](https://github.com/DiegoMaldonado19/pf-puentes-backend) | Bridge inventory with maps, inspections and maintenance: dynamic inspection forms with offline capture (PWA), condition index, maintenance work orders and a review workflow. Deployed to AWS EC2 with GitHub Actions (dev / stage / prod). | Angular 22 · Spring Boot 4 · Java 25 · PostgreSQL/PostGIS · MinIO · Docker · AWS |
+| [**Psychology Clinic BPMS**](https://github.com/DiegoMaldonado19/clinica-app) | Process management for a psychology clinic: online booking with SLA approval, payment reconciliation, encrypted clinical records, KPI dashboard with Excel/PDF export and an AI assistant that books appointments and escalates crises. AWS infrastructure built with Terraform. | Laravel 13 · Filament 5 · Livewire · MariaDB · Redis · FastAPI · Claude API · Terraform · AWS |
+| [**st4ck-over-pig**](https://github.com/DiegoMaldonado19/st4ck-over-pig) | Compiler for three custom languages (PigLatin, Y? and Zetariano) to RISC-V assembly, with object-oriented features and a JavaFX IDE that runs the generated code in an embedded RARS simulator. | Java 21 · ANTLR4 · JavaFX · RISC-V |
+| **Product Search Engine** · [frontend](https://github.com/DiegoMaldonado19/pf-bases-II-frontend) · [backend](https://github.com/DiegoMaldonado19/pf-bases-II-backend) | Product catalog search with weighted full-text indexes, autocomplete suggestions, CSV bulk import and Redis query caching. | Angular 20 · Node.js · Express · TypeScript · MongoDB · Redis · Docker |
+| [**Cemetery Management**](https://github.com/DiegoMaldonado19/cemetery-management) | Management system for a cemetery in Quetzaltenango. | Laravel · Filament · PHP |
+| **GraFiles** · [frontend](https://github.com/DiegoMaldonado19/GraFiles-Frontend) · [backend](https://github.com/DiegoMaldonado19/GraFiles-Backend) | Web file manager with admin and employee roles: folders, a built-in text editor, file sharing and a recycle bin. | React · Material UI · Node.js · Express |
 
 ## 📊 GitHub stats
 
